@@ -4,6 +4,7 @@
 - **Categoria do projeto:** Classificação de Imagens
 - **Autor:** Raul Gabriel de Oliveira Carvalho — 20250002950
 - **Notebook:** [`classificacao_lixo_resnet18.ipynb`](classificacao_lixo_resnet18.ipynb) — [abrir no Colab](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/classificacao_lixo_resnet18.ipynb)
+- **Demonstração interativa (Gradio):** [abrir no Colab](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/demo_gradio.ipynb) — veja a [seção 5](#5-demonstração-interativa-gradio)
 - **Apresentação (8 slides, ~10 min):** [PDF](slides/apresentacao.pdf) · [PowerPoint editável](slides/apresentacao.pptx)
 
 ## 1. Introdução
@@ -156,19 +157,39 @@ Como trabalhos futuros: testar com fotos reais e fundos variados, treinar por ma
 
 **Dependências:** torch, torchvision, scikit-learn, pandas, matplotlib, seaborn, kagglehub.
 
-Os pesos treinados (`.pth`) não estão no repositório por causa do tamanho; ficam na [pasta lixo_resultados do Google Drive](https://drive.google.com/drive/folders/1BgGRV8nv5ylvudB2AranGx1HVgT6p6Va?hl=pt-br).
+Os pesos treinados (`.pth`) não estão no repositório por causa do tamanho; ficam na [pasta lixo_resultados do Google Drive](https://drive.google.com/drive/folders/1BgGRV8nv5ylvudB2AranGx1HVgT6p6Va?hl=pt-br) e na [release do GitHub](https://github.com/Ursineblock/Projeto-deep-learning/releases/latest) (veja [`modelos/`](modelos/)).
 
-## 5. Estrutura do repositório
+## 5. Demonstração interativa (Gradio)
+
+O arquivo [`app.py`](app.py) abre um site onde se envia uma foto (ou se usa a webcam) e cada modelo mostra as 5 classes mais prováveis, com a confiança de cada uma.
+
+**No Colab (mais fácil):** abra [`demo_gradio.ipynb`](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/demo_gradio.ipynb) e use *Ambiente de execução → Executar tudo*. A última célula mostra um link público `https://....gradio.live`, que funciona em qualquer celular ou computador por até 72 horas, enquanto o Colab estiver aberto.
+
+**No computador:**
+
+```
+pip install -r requirements.txt
+python app.py            # http://127.0.0.1:7860
+python app.py --share    # também gera um link público
+```
+
+O app usa os pesos da pasta [`modelos/`](modelos/). Os que não estiverem lá são baixados automaticamente da release mais recente do repositório. Funciona melhor com um objeto por foto e fundo simples, como nas imagens do dataset.
+
+## 6. Estrutura do repositório
 
 ```
 ├── README.md
 ├── classificacao_lixo_resnet18.ipynb   # código completo, com as saídas da execução
+├── app.py                              # demonstração interativa (Gradio)
+├── demo_gradio.ipynb                   # abre a demonstração no Colab com link público
+├── requirements.txt                    # dependências do app
+├── modelos/                            # pesos .pth (ou baixados da release)
 ├── imagens/                            # curvas de treino e matrizes de confusão
 ├── resultados/                         # comparacao_modelos.csv e relatórios por modelo
 └── slides/                             # apresentação do trabalho (.pptx e .pdf)
 ```
 
-## 6. Referências
+## 7. Referências
 
 - He, K.; Zhang, X.; Ren, S.; Sun, J. *Deep Residual Learning for Image Recognition*. CVPR, 2016.
 - Deng, J. et al. *ImageNet: A Large-Scale Hierarchical Image Database*. CVPR, 2009.
