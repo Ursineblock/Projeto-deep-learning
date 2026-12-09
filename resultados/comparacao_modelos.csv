@@ -1,0 +1,5 @@
+modelo,parametros_total,parametros_treinaveis,epocas,melhor_epoca,tempo_min,acc_val,acc_teste,f1_macro,tamanho_mb
+resnet18,11182668,8399884,29,24,33.9,0.966,0.9699,0.9605,44.8
+resnet18_do_zero,11182668,11182668,40,36,51.5,0.8817,0.9036,0.8766,44.8
+resnet50,23532620,14989324,12,12,16.7,0.9781,0.9815,0.9767,94.5
+cnn_simples,392460,392460,40,40,47.6,0.824,0.8257,0.7805,1.6
