@@ -4,7 +4,7 @@
 - **Categoria do projeto:** Classificação de Imagens
 - **Autor:** Raul Gabriel de Oliveira Carvalho — 20250002950
 - **Notebook:** [`classificacao_lixo_resnet18.ipynb`](classificacao_lixo_resnet18.ipynb) — [abrir no Colab](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/classificacao_lixo_resnet18.ipynb)
-- **Apresentação:** [`slides/apresentacao.pptx`](slides/apresentacao.pptx)
+- **Apresentação (8 slides, ~10 min):** [PDF](slides/apresentacao.pdf) · [PowerPoint editável](slides/apresentacao.pptx)
 
 ## 1. Introdução
 
@@ -165,7 +165,7 @@ Os pesos treinados (`.pth`) não estão no repositório por causa do tamanho; fi
 ├── classificacao_lixo_resnet18.ipynb   # código completo, com as saídas da execução
 ├── imagens/                            # curvas de treino e matrizes de confusão
 ├── resultados/                         # comparacao_modelos.csv e relatórios por modelo
-└── slides/                             # apresentação do trabalho (.pptx)
+└── slides/                             # apresentação do trabalho (.pptx e .pdf)
 ```
 
 ## 6. Referências
