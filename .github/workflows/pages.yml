@@ -1,0 +1,75 @@
+# Publica o site de demonstração (pasta site/) no GitHub Pages.
+# Baixa os pesos .pth da release mais recente, converte para ONNX e publica junto.
+# Roda quando há push na main, quando uma release é publicada ou manualmente (Actions -> Run workflow).
+name: Site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  # O GitHub Pages só aceita publicar a partir da branch principal, não de uma tag de release.
+  # Então, quando uma release é publicada, este job só dispara o workflow de novo na main.
+  redirecionar:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}"
+
+  build:
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install onnx onnxruntime onnxscript
+
+      - name: Baixar pesos da release mais recente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p pesos
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern '*.pth' --dir pesos \
+            || echo "Nenhuma release com arquivos .pth ainda; o site será publicado sem modelos."
+          ls -la pesos
+
+      - name: Converter para ONNX
+        run: python site/exportar_onnx.py pesos site/modelos
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

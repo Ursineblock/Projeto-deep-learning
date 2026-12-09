@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classificação de resíduos recicláveis</title>
+  <meta name="description" content="Envie a foto de um resíduo e uma rede neural diz a qual das 12 classes ele pertence. Roda inteiro no navegador.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Classificação de resíduos recicláveis</h1>
+    <p>Envie a foto de um resíduo e a rede neural diz a qual das 12 classes ele pertence.
+      Tudo roda <strong>no seu navegador</strong>: a foto não é enviada para nenhum servidor.</p>
+  </header>
+
+  <main>
+    <section class="painel">
+      <label for="modelo">Modelo</label>
+      <select id="modelo" disabled><option>carregando lista...</option></select>
+      <p id="status" class="status">Carregando...</p>
+      <div class="barra" id="barra" hidden><div id="barra-preenchida"></div></div>
+
+      <div class="botoes">
+        <label class="botao principal">
+          Escolher foto
+          <input type="file" id="arquivo" accept="image/*" hidden>
+        </label>
+        <label class="botao">
+          Tirar foto
+          <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+        </label>
+      </div>
+      <div id="soltar" class="soltar">ou arraste uma imagem para cá</div>
+    </section>
+
+    <section class="painel resultado">
+      <p id="vazio" class="status">O resultado aparece aqui.</p>
+      <img id="previa" alt="" hidden>
+      <ol id="resultado" class="resultado-lista"></ol>
+      <p id="tempo" class="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Funciona melhor com <strong>um objeto por foto e fundo simples</strong>, como nas imagens do dataset.
+      Fotos de lixo misturado ou com fundo poluído tendem a errar mais.</p>
+    <p>Trabalho da Unidade III de Aprendizado Profundo (2026.2), de Raul Gabriel de Oliveira Carvalho.
+      <a href="https://github.com/Ursineblock/Projeto-deep-learning">Código e resultados no GitHub</a>.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
