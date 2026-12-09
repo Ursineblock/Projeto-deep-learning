@@ -4,7 +4,7 @@
 - **Categoria do projeto:** Classificação de Imagens
 - **Autor:** Raul Gabriel de Oliveira Carvalho — 20250002950
 - **Notebook:** [`classificacao_lixo_resnet18.ipynb`](classificacao_lixo_resnet18.ipynb) — [abrir no Colab](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/classificacao_lixo_resnet18.ipynb)
-- **Demonstração interativa (Gradio):** [abrir no Colab](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/demo_gradio.ipynb) — veja a [seção 5](#5-demonstração-interativa-gradio)
+- **Demonstração interativa:** [site no GitHub Pages](https://ursineblock.github.io/Projeto-deep-learning/) · [versão Gradio no Colab](https://colab.research.google.com/github/Ursineblock/Projeto-deep-learning/blob/main/demo_gradio.ipynb) — veja a [seção 5](#5-demonstração-interativa)
 - **Apresentação (8 slides, ~10 min):** [PDF](slides/apresentacao.pdf) · [PowerPoint editável](slides/apresentacao.pptx)
 
 ## 1. Introdução
@@ -159,7 +159,24 @@ Como trabalhos futuros: testar com fotos reais e fundos variados, treinar por ma
 
 Os pesos treinados (`.pth`) não estão no repositório por causa do tamanho; ficam na [pasta lixo_resultados do Google Drive](https://drive.google.com/drive/folders/1BgGRV8nv5ylvudB2AranGx1HVgT6p6Va?hl=pt-br) e na [release do GitHub](https://github.com/Ursineblock/Projeto-deep-learning/releases/latest) (veja [`modelos/`](modelos/)).
 
-## 5. Demonstração interativa (Gradio)
+## 5. Demonstração interativa
+
+### 5.1 Site (GitHub Pages)
+
+**<https://ursineblock.github.io/Projeto-deep-learning/>**
+
+Funciona no celular e no computador, sem instalar nada. Você escolhe ou tira uma foto e o modelo mostra as 5 classes mais prováveis. A rede roda **dentro do navegador**, com [onnxruntime-web](https://onnxruntime.ai/docs/tutorials/web/), então a foto não sai do aparelho. O modelo escolhido é baixado na primeira classificação (de 1,6 MB, a CNN simples, até 94 MB, a ResNet50) e depois fica em cache.
+
+Como funciona: o workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) baixa os pesos `.pth` da release mais recente, converte cada um para ONNX com [`site/exportar_onnx.py`](site/exportar_onnx.py) (conferindo se o ONNX dá a mesma resposta do PyTorch) e publica a pasta [`site/`](site/). O pré-processamento no navegador é o mesmo do teste no notebook: redimensiona para 224×224 e normaliza com a média e o desvio-padrão da ImageNet. A única diferença está no redimensionamento: o do navegador não é idêntico ao do PIL, então fotos grandes podem ter variações mínimas nas porcentagens.
+
+**Para colocar no ar (uma vez só):**
+
+1. *Settings → Pages → Build and deployment → Source:* escolha **GitHub Actions**.
+2. Publique os pesos numa release, como explicado em [`modelos/`](modelos/). Isso dispara o workflow sozinho; em uns 3 minutos o site está no ar.
+
+Se a release já existia antes do passo 1, rode o workflow à mão: *Actions → Site (GitHub Pages) → Run workflow*.
+
+### 5.2 Gradio (Colab ou computador)
 
 O arquivo [`app.py`](app.py) abre um site onde se envia uma foto (ou se usa a webcam) e cada modelo mostra as 5 classes mais prováveis, com a confiança de cada uma.
 
@@ -180,6 +197,8 @@ O app usa os pesos da pasta [`modelos/`](modelos/). Os que não estiverem lá s�
 ```
 ├── README.md
 ├── classificacao_lixo_resnet18.ipynb   # código completo, com as saídas da execução
+├── site/                               # site do GitHub Pages (HTML/JS + conversor para ONNX)
+├── .github/workflows/pages.yml         # converte os modelos e publica o site
 ├── app.py                              # demonstração interativa (Gradio)
 ├── demo_gradio.ipynb                   # abre a demonstração no Colab com link público
 ├── requirements.txt                    # dependências do app

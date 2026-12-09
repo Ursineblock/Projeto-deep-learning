@@ -22,6 +22,8 @@ const sessoes = {};       // id do modelo -> InferenceSession (já carregada)
 let modelos = [];
 let imagemAtual = null;   // HTMLImageElement da última foto
 
+const tamanho = (mb) => (mb < 10 ? mb.toFixed(1) : Math.round(mb).toString()).replace(".", ",");
+
 function status(msg) { $("status").textContent = msg; }
 
 function progresso(fracao) {
@@ -43,7 +45,7 @@ async function baixar(url, tamanhoMb) {
     partes.push(value);
     recebido += value.length;
     progresso(Math.min(recebido / total, 1));
-    status(`Baixando o modelo: ${(recebido / 1e6).toFixed(1)} de ${(total / 1e6).toFixed(1)} MB`);
+    status(`Baixando o modelo: ${tamanho(recebido / 1e6)} de ${tamanho(total / 1e6)} MB`);
   }
   const buf = new Uint8Array(recebido);
   let pos = 0;
@@ -101,7 +103,7 @@ function mostrar(probs) {
     const li = document.createElement("li");
     const pct = (p * 100).toFixed(1);
     li.innerHTML = `<span class="rotulo">${NOMES_PT[CLASSES[i]]} <small>(${CLASSES[i]})</small></span>
-      <span class="valor">${pct}%</span>
+      <span class="valor">${pct.replace(".", ",")}%</span>
       <span class="barra-classe"><span style="width:${pct}%"></span></span>`;
     $("resultado").appendChild(li);
   }
@@ -128,7 +130,9 @@ async function rodar() {
 function carregarArquivo(arquivo) {
   if (!arquivo || !arquivo.type.startsWith("image/")) return;
   const img = new Image();
-  img.onload = () => { imagemAtual = img; $("previa").src = img.src; $("previa").hidden = false; rodar(); };
+  img.onload = () => {
+    imagemAtual = img; $("previa").src = img.src; $("previa").hidden = false; $("vazio").hidden = true; rodar();
+  };
   img.src = URL.createObjectURL(arquivo);
 }
 
@@ -143,7 +147,7 @@ async function iniciar() {
     return;
   }
   $("modelo").innerHTML = modelos.map((m) =>
-    `<option value="${m.id}">${m.nome} — ${m.acuracia.toFixed(2).replace(".", ",")}% (${Math.round(m.tamanho_mb)} MB)</option>`).join("");
+    `<option value="${m.id}">${m.nome} — ${m.acuracia.toFixed(2).replace(".", ",")}% (${tamanho(m.tamanho_mb)} MB)</option>`).join("");
   $("modelo").disabled = false;
   status("Escolha ou tire uma foto. O modelo é baixado na primeira classificação.");
 }

@@ -9,7 +9,7 @@ O app (`app.py`) procura aqui os arquivos de pesos salvos pelo notebook de trein
 | `melhor_resnet18_do_zero.pth` | ResNet18 do zero | 44,8 MB |
 | `melhor_cnn_simples.pth` | CNN simples | 1,6 MB |
 
-Se um arquivo não estiver nesta pasta, o app baixa automaticamente da **release mais recente** do repositório.
+Se um arquivo não estiver nesta pasta, o app baixa automaticamente da **release mais recente** do repositório. O site do GitHub Pages também usa os pesos dessa release: publicar a release atualiza o site.
 
 ## Como publicar os pesos (recomendado: release)
 
@@ -22,3 +22,5 @@ O upload pelo site do GitHub ("Add file → Upload files") aceita só arquivos d
 5. Clique em **Publish release**.
 
 Os nomes dos arquivos precisam ser exatamente os da tabela acima.
+
+Antes de publicar a release, ative o Pages em *Settings → Pages → Source: GitHub Actions*. Se a release já existia, rode *Actions → Site (GitHub Pages) → Run workflow*.
